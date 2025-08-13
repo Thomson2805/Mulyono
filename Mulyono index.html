@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Celebration</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Main container */
+        .container {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Button styles */
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #FF69B4, #FF1493);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        /* Popup styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+            animation: bounceIn 0.8s;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+            background: linear-gradient(135deg, #fff, #fff6d5);
+        }
+
+        .popup-content h1 {
+            color: #FF1493;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 25px;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #FF1493;
+            transform: rotate(180deg);
+        }
+
+        /* Party decorations */
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: gold;
+            opacity: 0;
+        }
+
+        .balloon {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .cake {
+            margin: 30px auto;
+            width: 120px;
+            height: 100px;
+            position: relative;
+        }
+
+        .cake-bottom {
+            width: 120px;
+            height: 30px;
+            background: linear-gradient(to right, #8B4513, #A0522D);
+            border-radius: 10px;
+        }
+
+        .cake-middle {
+            width: 100px;
+            height: 30px;
+            background: linear-gradient(to right, #CD853F, #DEB887);
+            border-radius: 10px;
+            position: absolute;
+            bottom: 30px;
+            left: 10px;
+        }
+
+        .cake-top {
+            width: 80px;
+            height: 30px;
+            background: linear-gradient(to right, #FFE4B5, #FFF8DC);
+            border-radius: 10px;
+            position: absolute;
+            bottom: 60px;
+            left: 20px;
+        }
+
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: linear-gradient(to bottom, #FFA500, #FF4500);
+            position: absolute;
+            top: -30px;
+            left: 55px;
+            border-radius: 5px;
+        }
+
+        .flame {
+            width: 15px;
+            height: 20px;
+            background: #FFD700;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -50px;
+            left: 52.5px;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 15px 5px gold;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100px) translateX(10px); }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(0.9); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .popup-content h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Birthday Celebration!</h1>
+        <p>Click the button below to see the special message</p>
+        <button class="btn" id="openPopup">Click Here</button>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <span class="close-btn" id="closePopup">&times;</span>
+            <h1>Happy Birthday Mulyono Mukidi Mulchat Parsiattar!</h1>
+            
+            <!-- Birthday cake animation -->
+            <div class="cake">
+                <div class="cake-bottom"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-top"></div>
+                <div class="candle"></div>
+                <div class="flame"></div>
+            </div>
+            
+            <p>Wishing you a fantastic day filled with joy!</p>
+            
+            <!-- Decorative confetti -->
+            <div id="confettiContainer"></div>
+            
+            <!-- Balloons -->
+            <div class="balloon" style="width: 60px; height: 80px; background: rgba(255, 0, 0, 0.7); top: 20%; left: 10%;"></div>
+            <div class="balloon" style="width: 70px; height: 90px; background: rgba(0, 255, 0, 0.7); top: 10%; left: 30%;"></div>
+            <div class="balloon" style="width: 80px; height: 100px; background: rgba(0, 0, 255, 0.7); top: 15%; right: 20%;"></div>
+            <div class="balloon" style="width: 50px; height: 70px; background: rgba(255, 255, 0, 0.7); top: 25%; right: 10%;"></div>
+            
+            <img src="https://placehold.co/300x150" alt="Colorful party decorations with balloons and streamers" />
+        </div>
+    </div>
+
+    <script>
+        // Open popup
+        document.getElementById('openPopup').addEventListener('click', function() {
+            document.getElementById('popup').style.display = 'flex';
+            createConfetti();
+        });
+
+        // Close popup
+        document.getElementById('closePopup').addEventListener('click', function() {
+            document.getElementById('popup').style.display = 'none';
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Randomize properties
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = getRandomColor();
+                confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                confetti.style.opacity = Math.random();
+                
+                // Randomized animation
+                const duration = Math.random() * 3 + 2;
+                confetti.style.animation = `fall ${duration}s linear forwards`;
+                
+                container.appendChild(confetti);
+                
+                // Create keyframes dynamically
+                const keyframes = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                
+                const style = document.createElement('style');
+                style.innerHTML = keyframes;
+                document.head.appendChild(style);
+            }
+        }
+
+        function getRandomColor() {
+            const colors = ['#FF1493', '#FF69B4', '#FFA500', '#FFD700', '#00BFFF', '#7CFC00', '#9400D3'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+    </script>
+</body>
+</html>
